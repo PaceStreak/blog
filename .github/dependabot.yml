@@ -13,6 +13,12 @@ updates:
         patterns: ["astro", "@astrojs/*"]
       dev-tooling:
         patterns: ["prettier*", "typescript"]
+    # @astrojs/check (0.9.12) declares a peer of typescript ^5 || ^6, so a
+    # TypeScript 7 bump fails `npm ci` with ERESOLVE (dev-tooling PR #20).
+    # Lift this once @astrojs/check accepts 7.
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
