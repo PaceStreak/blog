@@ -5,6 +5,12 @@ date: 2026-09-25T17:00:00Z
 tags: ["status", "infrastructure", "roadmap"]
 ---
 
+> **Update, 19 October 2026:** the decision this post waits on was made, and
+> then remade. The API ran on a GCP VM, then FastAPI Cloud, and since
+> 19 October it is a TypeScript rewrite on Cloudflare Workers with D1; see
+> [Moving api.pacestreak.com to Workers](/posts/moving-api-pacestreak-com-to-workers).
+> This post is left as it was written.
+
 A month ago the [stack post](/posts/every-choice-in-the-stack) described "a
 backend repository with a stack but no endpoints". That's no longer true, so
 here's where things stand.

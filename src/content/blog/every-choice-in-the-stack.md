@@ -5,6 +5,17 @@ date: 2026-08-30
 tags: ["stack", "infrastructure", "astro", "python", "cloudflare"]
 ---
 
+> **Update, 19 October 2026:** the backend described here is no longer the
+> one that runs. The API was rewritten in TypeScript (Hono) and runs on
+> Cloudflare Workers with D1, so the Python, Docker, Postgres and Redis
+> sections below are history; see
+> [Why the API moved to Workers](/posts/why-the-api-moved-to-workers) and
+> [Moving api.pacestreak.com to Workers](/posts/moving-api-pacestreak-com-to-workers).
+>
+> **Update, 30 November 2026:** the blog's `style-src` no longer allows
+> `'unsafe-inline'`. Shiki's token colours are classes now, so both sites
+> share the same strict policy.
+
 There is no product yet. There is a domain, four hostnames, two deployed sites,
 public uptime monitoring, and a backend repository with a stack but no
 endpoints.

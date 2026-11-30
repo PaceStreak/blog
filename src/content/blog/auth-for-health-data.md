@@ -5,6 +5,16 @@ date: 2026-09-25T11:00:00Z
 tags: ["api", "security", "auth", "fastapi"]
 ---
 
+> **Update, 19 October 2026:** the API was rewritten for Cloudflare Workers,
+> and some details below changed with it. Passwords are hashed with
+> PBKDF2-SHA256 and a secret pepper instead of Argon2 (see
+> [Password hashing against a ten-millisecond limit](/posts/password-hashing-against-ten-milliseconds)),
+> access tokens are HS256 with a rotating key ring rather than RS256, per-IP
+> limits use Cloudflare's rate limiting instead of Redis, and resets and
+> sign-ins use emailed codes rather than links (see
+> [Email you can trust](/posts/email-you-can-trust)). The design, and the
+> reasons for it, are unchanged.
+
 Training logs are health data. They show when you're injured, when you're
 ill, what you weigh if you track it, and where your routine puts you at 6am.
 The auth system under `/v1/auth` was the first thing built in the API, and

@@ -9,6 +9,11 @@ tags: ["performance", "infrastructure", "engineering"]
 > here. It moved to FastAPI Cloud after the VM's public IP turned out not to
 > be free, and the worker now runs from a scheduled GitHub Actions workflow.
 > This post is left as it was written.
+>
+> **Update, 19 October 2026:** that setup is gone too. The API was rewritten
+> in TypeScript and now runs on Cloudflare Workers with D1, and the background
+> jobs run on Cron Triggers and Queues instead of GitHub Actions; see
+> [Moving api.pacestreak.com to Workers](/posts/moving-api-pacestreak-com-to-workers).
 
 The API runs on a free-tier e2-micro: two shared vCPUs, 1 GB of memory, one
 API process. "Is that enough?" deserved a number, so there's now a load test

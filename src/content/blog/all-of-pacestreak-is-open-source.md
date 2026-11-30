@@ -8,6 +8,12 @@ tags: ["github", "security", "privacy"]
 > **Update, 17 October 2026:** every repository is private again except
 > `status` and `.github`, which have to be public. This post describes
 > 2 October, when all eight were public.
+>
+> **Update, 20 October 2026:** every repository is public again, under
+> AGPL-3.0 (`status` and `.github` MIT). The `api` repository now holds the
+> TypeScript API that runs on Cloudflare Workers, not the FastAPI service
+> listed below; see
+> [Moving api.pacestreak.com to Workers](/posts/moving-api-pacestreak-com-to-workers).
 
 Until today only two PaceStreak repositories were public: the
 [status page and the org's `.github` repo](/posts/two-repositories-public-on-purpose),

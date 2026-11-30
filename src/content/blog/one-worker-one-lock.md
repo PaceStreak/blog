@@ -5,6 +5,11 @@ date: 2026-09-25T13:00:00Z
 tags: ["api", "notifications", "python", "reliability"]
 ---
 
+> **Update, 19 October 2026:** the worker below is the Python one. Since the
+> [move to Workers](/posts/moving-api-pacestreak-com-to-workers) the same jobs
+> run on Cloudflare Cron Triggers and Queues, and the Redis lock is a lease
+> row in D1. The dedupe keys work exactly as described.
+
 Most of PaceStreak happens in response to a request: you log a session and the
 API recomputes your streak. But some things happen because _nothing_ was
 logged. A streak that ends because someone stopped training produces no

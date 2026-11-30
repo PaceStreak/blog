@@ -9,6 +9,11 @@ tags: ["infrastructure", "cloudflare", "deployment"]
 > here. It moved to FastAPI Cloud after the VM's public IP turned out not to
 > be free, and the worker now runs from a scheduled GitHub Actions workflow.
 > This post is left as it was written.
+>
+> **Update, 19 October 2026:** that setup is gone too. The API was rewritten
+> in TypeScript and now runs on Cloudflare Workers with D1, and the background
+> jobs run on Cron Triggers and Queues instead of GitHub Actions; see
+> [Moving api.pacestreak.com to Workers](/posts/moving-api-pacestreak-com-to-workers).
 
 The [outage two posts back](/posts/one-outage-four-root-causes) had four
 separate causes, and every one of them was easier to have in the same hour

@@ -5,6 +5,11 @@ date: 2026-10-01T12:00:00Z
 tags: ["app", "nutrition", "privacy", "security"]
 ---
 
+> **Update, 19 October 2026:** since the
+> [move to Workers](/posts/moving-api-pacestreak-com-to-workers), lookups are
+> cached in Cloudflare's cache rather than Redis, still for a month when found
+> and a day when not.
+
 Every barcode-scanning tutorial starts with `getUserMedia`: open the
 camera, stream frames, decode each one. PaceStreak's app headers include
 `Permissions-Policy: camera=()`, which forbids that outright. The policy

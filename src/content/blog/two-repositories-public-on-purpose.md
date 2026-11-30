@@ -1,6 +1,6 @@
 ---
 title: "Two repositories that are public on purpose"
-description: "Everything in the PaceStreak org is private except the status page and the org's .github repo. Here is why neither should be 'fixed'."
+description: "Why the status page and the org's .github repo have to stay public even when every other PaceStreak repository is private, and why neither should be 'fixed'."
 date: 2026-09-25T20:00:00Z
 tags: ["github", "infrastructure", "status"]
 ---
@@ -9,6 +9,10 @@ tags: ["github", "infrastructure", "status"]
 > (2 October), only `status` and `.github` are public;
 > see [All of PaceStreak is open source](/posts/all-of-pacestreak-is-open-source).
 > The reasoning below still explains why these two have to be.
+>
+> **Update, 20 October 2026:** every repository is public again, under
+> AGPL-3.0 (`status` and `.github` MIT). These two are the ones that can
+> never go private, for the reasons below.
 
 Almost every PaceStreak repository is private. Two are public, and both look
 like mistakes to anyone tidying up. They are not.
