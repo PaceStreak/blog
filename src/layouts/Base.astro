@@ -53,7 +53,8 @@ const nav = [
     <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {/* A 404 has no canonical URL: pointing one at /404 contradicts noindex. */}
+    {!noindex && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0a0a0b" />
 
