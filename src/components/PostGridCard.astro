@@ -39,8 +39,7 @@ const category = categoryFor(post.data.tags);
       class="relative z-10 inline-flex w-fit items-center gap-1.5 text-[0.74rem] font-medium tracking-tight text-accent transition-colors duration-150 hover:text-ink"
     >
       <span
-        class="h-1.5 w-1.5 shrink-0 rounded-full"
-        style={`background-color: ${category.color}`}
+        class={`h-1.5 w-1.5 shrink-0 rounded-full ${category.dot}`}
         aria-hidden="true"
       />{" "}
       {category.label}

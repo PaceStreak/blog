@@ -66,8 +66,7 @@ const spannedCategories = categoriesForPosts(posts.map((p) => p.data.tags));
               class="inline-flex items-center gap-1.5 text-muted transition-colors duration-150 hover:text-accent"
             >
               <span
-                class="h-1.5 w-1.5 shrink-0 rounded-full"
-                style={`background-color: ${c.color}`}
+                class={`h-1.5 w-1.5 shrink-0 rounded-full ${c.dot}`}
                 aria-hidden="true"
               />{" "}
               {c.label}

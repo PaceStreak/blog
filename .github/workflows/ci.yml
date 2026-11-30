@@ -51,6 +51,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Collapsed whitespace around inline tags, inline scripts, data: URIs,
+      # inline style attributes and <style> blocks whose hash is missing from
+      # _headers: all ship silently under the CSP. README.md already said CI
+      # ran this; until now it didn't.
+      - name: Check the built HTML
+        run: python3 check-html.py dist
+
       # The soft-404 this repository shipped with meant /robots.txt returned
       # HTML. Assert the build produces both files so that cannot recur.
       - name: Assert 404 and robots.txt were emitted

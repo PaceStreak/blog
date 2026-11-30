@@ -16,8 +16,10 @@ export interface Category {
   /** A small, muted marker colour — legible against the near-black
       background, but deliberately desaturated so it reads as an
       informational scanning aid, not a second brand accent. Lime stays the
-      one accent colour for anything interactive; these are dots, not links. */
-  color: string;
+      one accent colour for anything interactive; these are dots, not links.
+      A whole Tailwind class, written out in full so Tailwind sees it here and
+      generates it: the CSP (`style-src 'self'`) drops a style="" attribute. */
+  dot: string;
 }
 
 export const categories: Category[] = [
@@ -27,7 +29,7 @@ export const categories: Category[] = [
     description:
       "What broke, why, and the exact chain of causes — written down while it's still fresh.",
     tags: ["bugs", "lessons"],
-    color: "#e08a6b",
+    dot: "bg-[#e08a6b]",
   },
   {
     slug: "security-privacy",
@@ -35,7 +37,7 @@ export const categories: Category[] = [
     description:
       "Auth, data handling, and the constraints that come from holding health data.",
     tags: ["security", "privacy", "auth", "csp", "cookies"],
-    color: "#c97fd4",
+    dot: "bg-[#c97fd4]",
   },
   {
     slug: "infrastructure",
@@ -52,14 +54,14 @@ export const categories: Category[] = [
       "docker",
       "stack",
     ],
-    color: "#6fb1e0",
+    dot: "bg-[#6fb1e0]",
   },
   {
     slug: "design",
     label: "Design",
     description: "The visual language, motion, and the small details that carry it.",
     tags: ["design", "ux", "motion", "brand", "fonts", "accessibility", "svg"],
-    color: "#e0c56f",
+    dot: "bg-[#e0c56f]",
   },
   {
     slug: "product",
@@ -77,14 +79,14 @@ export const categories: Category[] = [
       "roadmap",
       "social",
     ],
-    color: "#d3ff3e",
+    dot: "bg-[#d3ff3e]",
   },
   {
     slug: "engineering",
     label: "Engineering",
     description: "Implementation notes: the code, the stack, and how it's built.",
     tags: [],
-    color: "#8b93a1",
+    dot: "bg-[#8b93a1]",
   },
 ];
 

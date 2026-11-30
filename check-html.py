@@ -18,6 +18,8 @@ file — so it gets a check rather than another manual fix.
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import pathlib
 import re
 import sys
@@ -49,30 +51,57 @@ LD_JSON = re.compile(r"<script[^>]*type=\"application/ld\+json\"[^>]*>.*?</scrip
 INLINE_SCRIPT = re.compile(r"<script[^>]*>[^<]")
 DATA_URI = re.compile(r"(?:src|href)=\"data:(?!image/)")
 
-# Unlike www.pacestreak.com, this site's `style-src` carries 'unsafe-inline'
-# (see public/_headers) specifically so Shiki's per-token highlight colours
-# survive. That is a site-wide grant, not one scoped to <pre> — so an inline
-# `style` attribute anywhere in this repo's output is genuinely fine in
-# production, and there used to be a check here claiming otherwise, copied
-# from a stricter sibling repo without updating it for this one's actual CSP.
-# If this repo's CSP is ever tightened back to a plain `style-src 'self'`,
-# that check belongs back here, matching the real policy at the time.
+# `style-src 'self'` blocks inline style ATTRIBUTES too, not just <style>
+# blocks, and it does it silently - the declaration is simply dropped and the
+# element renders unstyled. That includes highlighted code: Shiki's per-token
+# colours are classes here (src/lib/shiki-classes.mjs), so a style attribute
+# inside <pre> is as broken as one anywhere else.
+#
+# `<style>` elements are checked separately below: the stylesheet is inlined on
+# purpose and allowed by hash, so each block's hash must be in dist/_headers.
+INLINE_STYLE_ATTR = re.compile(r"<[a-zA-Z][^>]*\sstyle=\"[^\"]")
+STYLE_BLOCK = re.compile(r"<style[^>]*>(.*?)</style>", re.S)
 
-# Highlighted code is the one legitimate source of dense inline styles: Shiki
-# colours every token with a style attribute at build time. Excluded from the
-# prose whitespace-collapse scan below, since the `-`/`+` diff marker in a
+# Every Shiki colour class a page uses must be defined in /code.css, and the
+# page must link it, or that code renders uncoloured.
+CODE_CLASS = re.compile(r"\bsh-(?:c|bg)-[0-9a-f]{3,8}\b")
+CODE_CSS_LINK = '<link rel="stylesheet" href="/code.css">'
+
+
+def site_files(root: pathlib.Path) -> tuple[str, str]:
+    def read(name: str) -> str:
+        p = root / name
+        return p.read_text() if p.exists() else ""
+
+    return read("_headers"), read("code.css")
+
+
+# Highlighted code is excluded from the prose whitespace-collapse scan below,
+# since the `-`/`+` diff marker in a
 # highlighted diff block is *meant* to touch the next token with zero space.
 PRE_BLOCK = re.compile(r"<pre\b.*?</pre>", re.S)
 
 
-def check(path: pathlib.Path) -> list[str]:
+def check(path: pathlib.Path, headers: str = "", code_css: str = "") -> list[str]:
     html = path.read_text()
     problems = []
+    for css in STYLE_BLOCK.findall(html):
+        digest = base64.b64encode(hashlib.sha256(css.encode()).digest()).decode()
+        if f"'sha256-{digest}'" not in headers:
+            problems.append(
+                f"{path.name}: inline <style> whose hash isn't in _headers — "
+                f"the CSP blocks it and the page renders unstyled"
+            )
+    used = set(CODE_CLASS.findall(html))
+    if used and CODE_CSS_LINK not in html:
+        problems.append(f"{path.name}: highlighted code but no link to /code.css")
+    for cls in sorted(c for c in used if f".{c}" not in code_css):
+        problems.append(f"{path.name}: code colour class {cls} missing from code.css")
     # Shiki wraps every highlighted token — including a diff block's leading
     # `-`/`+` marker — in its own <span>, directly against the next token with
     # no real whitespace between them by design. That is correct rendering,
     # not the prose bug this check exists to catch, so <pre> is excluded here
-    # the same way it already is from the inline-style-attribute check below.
+    # the same way.
     prose = PRE_BLOCK.sub("", html)
     for m in INLINE_BEFORE.finditer(prose):
         frag = m.group(0)
@@ -100,6 +129,12 @@ def check(path: pathlib.Path) -> list[str]:
         problems.append(
             f"{path.name}: data: URI in src/href — the CSP blocks it"
         )
+    for m in INLINE_STYLE_ATTR.finditer(stripped):
+        tag = m.group(0)[:70]
+        problems.append(
+            f"{path.name}: inline style attribute — `style-src 'self'` drops it "
+            f"silently: {tag}…"
+        )
     return problems
 
 
@@ -110,7 +145,8 @@ def main() -> int:
         print(f"no HTML found in {root}", file=sys.stderr)
         return 1
 
-    problems = [p for page in pages for p in check(page)]
+    headers, code_css = site_files(root)
+    problems = [p for page in pages for p in check(page, headers, code_css)]
     for p in problems:
         print(f"  {p}", file=sys.stderr)
 

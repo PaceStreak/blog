@@ -18,6 +18,8 @@ interface Props {
   publishedTime?: string;
   /** Absolute or root-relative; defaults to the site-wide card. */
   ogImage?: string;
+  /** Pages with highlighted code load Shiki's token colours (/code.css). */
+  code?: boolean;
 }
 
 const {
@@ -29,6 +31,7 @@ const {
   ogType = "website",
   publishedTime,
   ogImage: ogImagePath,
+  code = false,
 } = Astro.props;
 
 const canonical = new URL(path ?? Astro.url.pathname, Astro.site);
@@ -82,6 +85,7 @@ const nav = [
       href="/rss.xml"
     />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {code && <link rel="stylesheet" href="/code.css" />}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
 

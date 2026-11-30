@@ -2,6 +2,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import { styleToClass } from "./src/lib/shiki-classes.mjs";
 
 export default defineConfig({
   site: "https://blog.pacestreak.com",
@@ -10,11 +11,17 @@ export default defineConfig({
   // URLs and the sitemap disagree with reality.
   trailingSlash: "never",
   // CSS inlined into each page so the first paint doesn't wait on a
-  // render-blocking request. The blog's style-src already allows inline
-  // styles (Shiki needs them; see public/_headers), so no hashes are needed.
+  // render-blocking request. style-src is 'self' with no 'unsafe-inline', so
+  // scripts/csp-style-hashes.mjs allows each inlined <style> by its hash.
   build: { format: "file", inlineStylesheets: "always" },
   markdown: {
-    shikiConfig: { theme: "github-dark-default", wrap: true },
+    // Highlighted at build time; styleToClass turns Shiki's per-token style
+    // attributes into classes, which /code.css colours (src/pages/code.css.ts).
+    shikiConfig: {
+      theme: "github-dark-default",
+      wrap: true,
+      transformers: [styleToClass],
+    },
   },
 
   // <link rel="prefetch"> on hover and in-viewport. A browser hint, not a

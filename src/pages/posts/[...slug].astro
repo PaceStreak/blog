@@ -94,6 +94,7 @@ const toc = headings.filter((h) => h.depth === 2);
   publishedTime={post.data.date.toISOString()}
   ogImage={`/og/${post.id}.png`}
   jsonLd={jsonLd}
+  code={post.rendered?.html.includes("astro-code") ?? false}
 >
   <div class="reading-progress" aria-hidden="true"></div>
 
