@@ -11,9 +11,11 @@ interface Props {
 }
 
 const { date, class: className = "" } = Astro.props;
-const month = date.toLocaleDateString("en-GB", { month: "short" });
-const day = date.getDate();
-const year = date.getFullYear();
+// UTC, like formatDate: a bare date is UTC midnight, and getDate() would
+// show the day before on a machine west of UTC.
+const month = date.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" });
+const day = date.getUTCDate();
+const year = date.getUTCFullYear();
 ---
 
 <div class={`datecard ${className}`} aria-hidden="true">

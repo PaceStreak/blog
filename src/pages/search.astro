@@ -79,6 +79,9 @@ import { categories } from "../lib/categories";
       day: "numeric",
       month: "short",
       year: "numeric",
+      // The post pages show dates in UTC; the reader's own zone would put
+      // some posts a day early or late here.
+      timeZone: "UTC",
     });
 
     const a = document.createElement("a");
