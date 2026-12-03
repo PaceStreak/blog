@@ -58,6 +58,11 @@ jobs:
       - name: Check the built HTML
         run: python3 check-html.py dist
 
+      # The search page's script, run against the built index: a query typed
+      # while the index loads, and an index that fails to load.
+      - name: Test the search page
+        run: npm test
+
       # The soft-404 this repository shipped with meant /robots.txt returned
       # HTML. Assert the build produces both files so that cannot recur.
       - name: Assert 404 and robots.txt were emitted
