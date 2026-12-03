@@ -121,7 +121,12 @@ import { categories } from "../lib/categories";
     for (const entry of list) results.appendChild(resultRow(entry));
   }
 
+  // Until the index has loaded, "Loading…" (or the error) stays: searching an
+  // empty list would claim 0 results.
+  let ready = false;
+
   function search(query: string) {
+    if (!ready) return;
     const q = query.trim().toLowerCase();
     if (q === "") return render([], "");
 
@@ -147,16 +152,24 @@ import { categories } from "../lib/categories";
 
   async function init() {
     status.textContent = "Loading…";
-    const res = await fetch("/search-index.json");
-    entries = await res.json();
-    render([], "");
+    const initial = new URLSearchParams(location.search).get("q") ?? "";
+    if (initial && !input.value) input.value = initial;
 
-    const params = new URLSearchParams(location.search);
-    const initial = params.get("q") ?? "";
-    if (initial) {
-      input.value = initial;
-      search(initial);
+    try {
+      const res = await fetch("/search-index.json");
+      if (!res.ok) throw new Error(`search index: HTTP ${res.status}`);
+      entries = await res.json();
+    } catch {
+      status.textContent =
+        "Search couldn't load. Check your connection and reload the page.";
+      empty.classList.remove("hidden");
+      return;
     }
+
+    // Whatever is in the box now: the ?q= value, or what the reader typed
+    // over it while the index loaded.
+    ready = true;
+    search(input.value);
   }
 
   input?.addEventListener("input", onInput);
